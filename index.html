@@ -47,11 +47,61 @@
       background: #4a6fa5;
       opacity: 0.4;
     }
+
+    .subtitle {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #6b84ad;
+      letter-spacing: 0.08em;
+    }
+
+    .hobbies {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .hobbies h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #4a6fa5;
+      letter-spacing: 0.06em;
+    }
+
+    .hobbies ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 1.25rem;
+      max-width: 100%;
+    }
+
+    .hobbies li {
+      font-size: 1.05rem;
+      color: #2c3e50;
+      background: #ffffff;
+      border: 1px solid #d8e1ee;
+      border-radius: 999px;
+      padding: 0.4rem 1.1rem;
+    }
   </style>
 </head>
 <body>
   <h1>你好，世界！</h1>
   <div class="divider" aria-hidden="true"></div>
   <p class="name">Mybobo1004</p>
+  <p class="subtitle">正在用 Orca 学编程</p>
+
+  <section class="hobbies">
+    <h2>我的爱好</h2>
+    <ul>
+      <li>编程</li>
+      <li>阅读</li>
+      <li>听音乐</li>
+    </ul>
+  </section>
 </body>
 </html>
