@@ -1,0 +1,6 @@
+# Orca 项目配置：工作区创建后自动运行的准备脚本
+setupRunPolicy: run-by-default
+scripts:
+  setup: |
+    echo "[setup] hello-world 工作区准备完成"
+    echo "[setup] 当前目录: %CD%"
