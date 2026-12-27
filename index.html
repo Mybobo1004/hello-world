@@ -36,6 +36,8 @@
       color: #2c3e50;
       gap: 2rem;
       padding: 2rem;
+      position: relative;
+      z-index: 0;
     }
 
     h1 {
@@ -103,6 +105,55 @@
       border-radius: 999px;
       padding: 0.4rem 1.1rem;
     }
+
+    /* 全屏背景图：加载成功后叠加深色遮罩，加载失败则回退到上方渐变 */
+    body.bg-ok::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80")
+        center / cover no-repeat;
+      z-index: -2;
+    }
+
+    body.bg-ok::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: -1;
+    }
+
+    body.bg-ok {
+      color: #e9eef6;
+    }
+
+    body.bg-ok h1,
+    body.bg-ok .hobbies h2 {
+      color: #d7e4f7;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    body.bg-ok .name {
+      color: #c3cfdd;
+    }
+
+    body.bg-ok .subtitle {
+      color: #cdd9e8;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    body.bg-ok .divider {
+      background: #d7e4f7;
+      opacity: 0.55;
+    }
+
+    body.bg-ok .hobbies li {
+      color: #e9eef6;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -115,9 +166,19 @@
     <h2>我的爱好</h2>
     <ul>
       <li>编程</li>
-      <li>阅读</li>
+      <li>电子游戏</li>
       <li>听音乐</li>
     </ul>
   </section>
+
+  <script>
+    (function () {
+      var bg = new Image();
+      bg.onload = function () {
+        document.body.classList.add("bg-ok");
+      };
+      bg.src = "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80";
+    })();
+  </script>
 </body>
 </html>
